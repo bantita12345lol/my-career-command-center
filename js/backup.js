@@ -256,6 +256,14 @@ async function boot() {
     state = loaded ? migrate(loaded) : freshState();
     if (!loaded) { if (Store.kind !== 'memory') { await doSaveNow(); } else setSave('unavailable', Store.error); }
     else setSave(Store.kind === 'memory' ? 'unavailable' : 'idle');
+    // one-time posting packs (real postings from the user's screenshots): add to wishlist, never overwrite
+    let packRes = null;
+    try { packRes = typeof applyPostingPacks === 'function' ? applyPostingPacks(state) : null; } catch (e) { console.error(e); }
+    if (packRes) {
+      state.meta.lastModified = nowISO();
+      if (Store.kind !== 'memory') await doSaveNow();
+      ui.packNotice = packRes;
+    }
   }
   const gs = $('#globalSearch');
   gs.addEventListener('input', debounce(() => { ui.q = gs.value; if (ui.q.trim()) { if (ui.view !== 'search') { ui.prevView = ui.view; } ui.view = 'search'; render(); } else if (ui.view === 'search') { go(ui.prevView || 'dashboard'); } }, 220));
@@ -263,6 +271,7 @@ async function boot() {
   ui.view = VIEWS[hv] && hv !== 'search' ? hv : (Prefs.get('view', 'dashboard'));
   if (!VIEWS[ui.view] || ui.view === 'search') ui.view = 'dashboard';
   render();
+  if (ui.packNotice) { const r = ui.packNotice; toast(`เพิ่มงานจากภาพหน้าจอเข้า "งานที่สนใจ" ${r.added.length} ตำแหน่ง${r.merged.length ? ` · เติมคุณสมบัติให้งานเดิม ${r.merged.length}` : ''}${r.skipped.length ? ` · ข้ามงานที่มีอยู่แล้ว ${r.skipped.length}` : ''}${Store.kind === 'memory' ? ' (ยังไม่ได้บันทึกถาวร)' : ''}`); }
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS[h] && h !== ui.view) go(h); });
   window.addEventListener('beforeunload', e => {
     if (saving || saveState.s === 'saving' || (state.settings.warnOnExit && unsavedToBackup())) { e.preventDefault(); e.returnValue = ''; return ''; }

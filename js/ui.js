@@ -242,7 +242,7 @@ function openJobForm(id, prefill) {
     if (sec === 'log') return `<div class="panel-head"><h3>บันทึกการ Follow-up</h3></div><div id="fuList"></div>
       <div class="fgrid"><label class="f"><span>วันที่</span><input type="date" id="fuDate" value="${todayISO()}"></label><label class="f"><span>ช่องทาง</span><input type="text" id="fuCh" placeholder="อีเมล / โทร / LinkedIn"></label><label class="f wide"><span>รายละเอียด</span><input type="text" id="fuNote"></label></div><div><button class="btn sm" data-fuadd>+ เพิ่มบันทึก Follow-up</button></div>
       <h3>ประวัติสถานะ</h3><div class="small">${(j.statusHistory || []).length ? j.statusHistory.map(h => `<div>${fmtDT(h.at)} → ${statusPill(h.status)}</div>`).join('') : '<span class="muted">ยังไม่มีประวัติ</span>'}</div>`;
-    const extra = sec === 'app' ? `<div class="note" id="dlNote"></div>` : '';
+    const extra = sec === 'app' ? `<div class="note" id="dlNote"></div>` : sec === 'qual' && typeof reqPanelHTML === 'function' ? reqPanelHTML(j) : '';
     return `${extra}<div class="fgrid">${JOB_FIELDS.filter(f => f[3] === sec).map(f => fieldInput(f, j[f[0]])).join('')}</div>`;
   };
   const body = `<div class="row small muted">${existing ? `<span class="mono">${esc(j.jobCode)}</span> · สร้าง ${fmtDT(j.createdAt)} · แก้ไขล่าสุด ${fmtDT(j.updatedAt)}` : 'รายการใหม่ (Job ID จะสร้างอัตโนมัติเมื่อบันทึก)'}${j.isSample ? ' · <span class="pill yellow">ข้อมูลตัวอย่าง</span>' : ''}</div>
@@ -257,6 +257,7 @@ function openJobForm(id, prefill) {
     onMount: (el, close) => {
       el.addEventListener('input', () => { dirty = true; });
       el.addEventListener('change', () => { dirty = true; });
+      if (typeof bindReqPanel === 'function') bindReqPanel(el, j, () => { dirty = true; });
       $$('[data-tab]', el).forEach(t => t.onclick = () => { $$('[data-tab]', el).forEach(x => x.setAttribute('aria-selected', x === t)); $$('[data-sec]', el).forEach(s => s.hidden = s.dataset.sec !== t.dataset.tab); });
       const paintFit = () => {
         const fit = {}; $$('[data-fit]', el).forEach(r => { fit[r.dataset.fit] = r.dataset.set === '1' ? Number(r.value) : ''; const mx = FIT_CRITERIA.find(c => c[0] === r.dataset.fit)[2]; $(`[data-fitv="${r.dataset.fit}"]`, el).textContent = (r.dataset.set === '1' ? r.value : '—') + '/' + mx; });

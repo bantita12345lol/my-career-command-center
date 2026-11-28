@@ -300,3 +300,33 @@ td select { width: auto; padding: 3px 6px; font-size: 12px; }
 .sync-pill[hidden] { display: none !important; }
 @media (max-width: 640px) { .sync-pill .txt { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ===== requirement check (posting vs. my profile): red background = not met ===== */
+:root { --req-no-bg: #fbd9d4; --req-no-line: #d9534f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --req-no-bg: #4a2422; --req-no-line: #e07b72; } }
+:root[data-theme="dark"] { --req-no-bg: #4a2422; --req-no-line: #e07b72; }
+.req-panel { border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin-bottom: 12px; background: var(--surface); }
+.req-panel h3 { font-size: 14px; }
+.req-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.req { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); border-left-width: 4px; background: var(--surface-2); min-width: 0; }
+.req-ok { background: var(--green-weak); border-color: var(--green); }
+.req-no { background: var(--req-no-bg); border-color: var(--req-no-line); }
+.req-no .req-ico, .req-no .req-txt { color: #7a1f1a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .req-no .req-ico, :root:not([data-theme="light"]) .req-no .req-txt { color: #ffd9d4; } }
+:root[data-theme="dark"] .req-no .req-ico, :root[data-theme="dark"] .req-no .req-txt { color: #ffd9d4; }
+.req-check { background: var(--surface-2); border-color: var(--line); }
+.req-plus.req-no { border-style: dashed; border-left-style: solid; }
+.req-ico { font-weight: 700; width: 1.1em; flex: 0 0 auto; text-align: center; }
+.req-ok .req-ico { color: var(--green); }
+.req-txt { flex: 1 1 auto; min-width: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.req-why { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.req-no .req-why { color: inherit; opacity: .85; }
+.req-tag { display: inline-block; margin-left: 6px; font-size: 11px; padding: 0 6px; border-radius: 999px; border: 1px solid currentColor; opacity: .8; }
+.req-acts { display: flex; gap: 4px; flex: 0 0 auto; align-items: center; }
+.req-add { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.req-add input { flex: 1 1 200px; min-width: 0; }
+.req-card .req { padding: 5px 8px; }
+.req-card .req-txt { font-size: 12.5px; }
+.req-card .req-why { display: none; }
+td [data-testid="req-badge"] { margin-top: 4px; }
+@media (max-width: 560px) { .req { flex-wrap: wrap; } .req-acts { width: 100%; justify-content: flex-end; } }

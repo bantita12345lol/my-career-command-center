@@ -1,7 +1,7 @@
 /* ===== CORE: constants, utils, storage, state ===== */
 const APP_NAME = 'MY CAREER COMMAND CENTER';
 const APP_ID = 'mccc';
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const SCHEMA_VERSION = 1;
 const BACKUP_VERSION = '1.0';
 
@@ -198,7 +198,7 @@ function defaultProfile() {
   return {
     name: '', degree: 'Bachelor of Engineering', major: 'Industrial Engineering', university: 'Kasetsart University',
     status: 'บัณฑิตจบใหม่ (New Graduate)', graduation: '2027', gpa: '3.15',
-    experience: 'Industrial Engineering Cooperative Education', english: 'ระดับพื้นฐาน กำลังพัฒนา', toeicTarget: '850+', toeicScore: '',
+    experience: 'Industrial Engineering Cooperative Education', experienceYears: '0', age: '', gender: '', english: 'ระดับพื้นฐาน กำลังพัฒนา', toeicTarget: '850+', toeicScore: '',
     chinese: 'อยู่ระหว่างการวางแผนเรียน', japanese: 'สนใจศึกษาเพิ่มเติม', email: '', phone: '', linkedin: '', preferredLocations: 'ภาคใต้, EEC, กรุงเทพฯ และพื้นที่ที่มีโอกาสเติบโต', expectedSalary: '',
     skills: ['Microsoft Excel','Power BI','Minitab','Arena Simulation','Process Improvement','Work Study','Time Study','Line Balancing','OEE','Lean Manufacturing','Quality Improvement','Data Analysis','Production Planning'],
     goals: ['ต้องการรายได้และโอกาสเติบโตที่ดี','สนใจงานวิเคราะห์ งานข้อมูล และงานที่ใช้คอมพิวเตอร์','เปิดรับบริษัทไทยและต่างชาติ','สนใจบริษัทจีนและญี่ปุ่น','ต้องการทำงานในองค์กรขนาดใหญ่','ต้องการพัฒนาภาษาอังกฤษเพื่อใช้ทำงานและประชุม','สนใจงานในภาคใต้และพื้นที่อื่นที่มีโอกาสเติบโต'],
