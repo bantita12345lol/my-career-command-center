@@ -1,0 +1,4 @@
+# never commit personal data
+MyCareer_Backup_*.json
+*.csv
+.DS_Store
