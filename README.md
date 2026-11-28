@@ -4,7 +4,7 @@
 เวอร์ชันนี้เป็น **เว็บแอปอิสระ** ไม่ต้องใช้ Claude ไม่ต้องมีบัญชีใด ๆ ไม่มี Server ของตัวเอง
 เปิดผ่าน Browser ได้ทั้งคอมพิวเตอร์และมือถือ เพิ่มลงหน้าจอหลัก (Add to Home Screen) ได้ และใช้งานหลักแบบออฟไลน์ได้
 
-- เวอร์ชันแอป: 1.0.0 · Schema ข้อมูล: 1 · รูปแบบไฟล์ Backup: 1.0 (ใช้ร่วมกับเวอร์ชัน Artifact และไฟล์ HTML เดี่ยวได้)
+- เวอร์ชันแอป: 1.1.0 · Schema ข้อมูล: 1 · รูปแบบไฟล์ Backup: 1.0 (ใช้ร่วมกับเวอร์ชัน Artifact และไฟล์ HTML เดี่ยวได้)
 
 ## โครงสร้างไฟล์
 
@@ -15,13 +15,15 @@ my-career-command-center/
 ├── manifest.json         ข้อมูลสำหรับติดตั้งเป็นแอป (ชื่อ ไอคอน สี start_url scope)
 ├── service-worker.js     เก็บไฟล์ระบบไว้ใช้ออฟไลน์ (ไม่เก็บข้อมูลผู้ใช้)
 ├── .nojekyll             บอก GitHub Pages ให้เสิร์ฟไฟล์ตามจริง
-├── css/style.css         หน้าตาทั้งหมด (รวม Mobile-first, Dark mode)
+├── css/style.css         หน้าตาทั้งหมด (โทนสีอ่อนสบายตา, Mobile-first, Dark mode)
 ├── js/
 │   ├── seeds.js          ข้อมูลตั้งต้น: อาชีพ 94, Keyword 136, ช่องทางหางาน 29, บริษัท 64 (ไม่มีประกาศงานปลอม)
 │   ├── core.js           ค่าคงที่ สถานะ การคำนวณ การเก็บข้อมูล (IndexedDB) และการบันทึก
 │   ├── ui.js             เมนู ฟอร์ม Modal การแจ้งเตือน
 │   ├── views.js          หน้าจอทุกเมนู + หน้า Help
 │   ├── backup.js         Backup/Restore JSON, CSV, Standalone HTML, ตั้งค่า และการเริ่มระบบ
+│   ├── sync.js           ซิงก์ Supabase (ไม่บังคับ)
+│   ├── sync-config.js    ค่า Supabase ตั้งต้น (ว่างไว้ได้ ห้ามใส่ Secret key)
 │   └── pwa.js            ลงทะเบียน Service Worker, แจ้งเตือนอัปเดต, ป้ายออฟไลน์
 ├── icons/                icon-192, icon-512, icon-maskable-512, apple-touch-icon (180), favicon-32
 ├── assets/screenshots/   ภาพหน้าจอจากการทดสอบ (ข้อมูลทดสอบ ไม่ใช่ข้อมูลจริง)
@@ -46,7 +48,7 @@ Company Database, Job Fit Analysis (7 เกณฑ์ 100 คะแนน แย
 | ทุกหน้าในแอป เพิ่ม/แก้ไข/ลบ ค้นหา กรอง Kanban ปฏิทิน | เปิดแอปครั้งแรก (ดาวน์โหลดไฟล์ระบบ) |
 | Export JSON / CSV / Standalone HTML, Import JSON | ลิงก์ไปเว็บหางาน/ค้นหา Keyword (เปิดเว็บภายนอก) |
 | Dashboard และการคำนวณทั้งหมด | ฟอนต์ Noto Sans Thai (ถ้าไม่มีจะใช้ฟอนต์ในเครื่องแทน) |
-| | รับเวอร์ชันใหม่ของแอป |
+| | รับเวอร์ชันใหม่ของแอป, ซิงก์ Supabase |
 
 ## ข้อมูลเก็บที่ไหน (สำคัญ)
 
@@ -60,18 +62,17 @@ Company Database, Job Fit Analysis (7 เกณฑ์ 100 คะแนน แย
   หรือ Safari ลบข้อมูลของเว็บที่ไม่ได้เปิดนาน (นโยบายของ Apple) → **Export JSON Backup เป็นประจำ** (แอปเตือนทุก 7 วัน)
   และเก็บไฟล์ไว้ใน iCloud Drive / Google Drive
 
-## Cloud Sync: ยังไม่ได้ทำ (ตั้งใจ)
+## Cloud Sync (Supabase): ซิงก์ข้อมูลทุกเครื่อง (ไม่บังคับ)
 
-ระบบนี้ **ไม่มี Cloud Sync** เพราะต้องใช้บัญชีฐานข้อมูลของเจ้าของเอง (เช่น Supabase หรือ Firebase) และต้องตั้งค่า
-ระบบล็อกอินกับสิทธิ์การเข้าถึงให้ถูกต้องก่อน มิฉะนั้นข้อมูลส่วนตัวอาจรั่วไหล การย้ายข้อมูลระหว่างเครื่องจึงใช้ JSON Export/Import แทน
-(ทดสอบผ่านแล้ว) ดู `docs/DATA_MIGRATION.md`
+ตั้งแต่ v1.1.0 เข้าสู่ระบบด้วยอีเมลแล้วข้อมูลตรงกันทุกเครื่อง โดยเก็บสำเนาไว้ใน **โปรเจกต์ Supabase ของเจ้าของเอง**
+วิธีตั้งค่าทีละขั้น: `docs/SUPABASE_SETUP.md` · SQL สร้างตาราง: `docs/supabase.sql`
 
-หากต้องการเพิ่มในอนาคต แนวทางที่ปลอดภัย:
-1. ใช้ Supabase (Auth + ตาราง `backups(user_id, json, updated_at)`) เปิด Row Level Security ให้แต่ละคนอ่าน/เขียนได้เฉพาะแถวของตัวเอง
-2. ใส่ได้เฉพาะ **Project URL และ anon/public key** ใน Frontend (ออกแบบมาให้เปิดเผยได้เมื่อเปิด RLS)
-   ห้ามใส่ `service_role` key หรือ Secret ใด ๆ ใน Repository
-3. ปุ่ม "อัปโหลด Backup" / "ดึง Backup ล่าสุด" ใช้รูปแบบไฟล์ Backup เดิม และ Merge ด้วยกลไกเดิม (เทียบ `updatedAt`)
-4. ให้ผู้ใช้กดยืนยันก่อนส่งข้อมูลขึ้น Cloud ทุกครั้ง (ข้อมูลส่วนตัวต้องไม่ถูกส่งออกโดยไม่ได้รับอนุญาต)
+- ใช้เฉพาะ Project URL + Publishable / anon key (เปิดเผยได้เมื่อเปิด Row Level Security) แอป**ปฏิเสธ** Secret / service_role key
+- ตาราง `mccc_sync` 1 แถวต่อผู้ใช้ RLS ให้แต่ละบัญชีอ่าน/เขียนได้เฉพาะแถวของตัวเอง
+- ไม่มีข้อมูลออกจากเครื่องจนกว่าจะตั้งค่า ติ๊กยินยอม และเข้าสู่ระบบ
+- ออฟไลน์ใช้งานได้ตามปกติ ซิงก์เมื่อกลับมาออนไลน์ · รวมข้อมูลแบบ 3 ทาง (เทียบกับสำเนาที่ซิงก์ครั้งล่าสุด) จึงรองรับการเพิ่ม แก้ไข ลบ จากหลายเครื่อง
+- โค้ดอยู่ใน `js/sync.js` (ไม่ใช้ไลบรารีภายนอก เรียก REST API ของ Supabase โดยตรง) · ค่าตั้งต้นแบบไม่บังคับ: `js/sync-config.js`
+- JSON Export/Import ยังใช้ได้เสมอ และควรทำเป็นระยะ
 
 ## ข้อมูลตั้งต้นใน Repository
 
@@ -97,7 +98,7 @@ Repository ไม่มีข้อมูลการสมัครงานข
 
 ## ความปลอดภัย
 
-- ไม่มี API key / Secret ใด ๆ ในโค้ด ไม่มี Analytics ไม่มีการส่งข้อมูลออก
+- ไม่มี Secret key ใด ๆ ในโค้ด ไม่มี Analytics · ข้อมูลถูกส่งออกเฉพาะเมื่อผู้ใช้เปิดซิงก์ Supabase เอง
 - ทรัพยากรภายนอกมีเพียง Google Fonts (ฟอนต์) ถ้าไม่ต้องการ ลบแท็ก `<link ... fonts.googleapis.com ...>` ใน `index.html` ได้ แอปยังทำงานปกติ
 - ลิงก์ภายนอกทั้งหมดเปิดด้วย `rel="noopener"`
 
@@ -106,4 +107,5 @@ Repository ไม่มีข้อมูลการสมัครงานข
 - `docs/GITHUB_PAGES_DEPLOY.md` ขึ้นเว็บด้วย GitHub Pages (ฟรี)
 - `docs/IPHONE_INSTALL.md` ติดตั้งบน iPhone / iPad / Android
 - `docs/DATA_MIGRATION.md` ย้ายข้อมูลจาก Artifact / HTML เดี่ยว / เครื่องอื่น
+- `docs/SUPABASE_SETUP.md` ตั้งค่าซิงก์ทุกเครื่อง
 - `docs/TEST_REPORT_PWA.md` ผลทดสอบ PASS / FAIL / NOT TESTED

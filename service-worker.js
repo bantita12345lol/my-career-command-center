@@ -1,11 +1,11 @@
 /* MY CAREER COMMAND CENTER service worker.
    Caches only the app's own code files (the "app shell"). It never caches or reads user data:
    jobs, profile and backups live in IndexedDB in the browser, which a new version does not touch. */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'mccc-shell-' + VERSION;
 const SHELL = [
   './', './index.html', './offline.html', './manifest.json', './css/style.css',
-  './js/seeds.js', './js/core.js', './js/ui.js', './js/views.js', './js/backup.js', './js/pwa.js',
+  './js/seeds.js', './js/core.js', './js/ui.js', './js/views.js', './js/backup.js', './js/sync-config.js', './js/sync.js', './js/pwa.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
 self.addEventListener('install', e => {

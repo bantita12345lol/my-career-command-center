@@ -1,7 +1,7 @@
 /* ===== CORE: constants, utils, storage, state ===== */
 const APP_NAME = 'MY CAREER COMMAND CENTER';
 const APP_ID = 'mccc';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const SCHEMA_VERSION = 1;
 const BACKUP_VERSION = '1.0';
 
