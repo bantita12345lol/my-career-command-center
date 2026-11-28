@@ -103,6 +103,8 @@ function filteredJobs(base) {
     if (a.orgType && j.orgType !== a.orgType) return false;
     if (a.cat && j.careerCategory !== a.cat) return false;
     if (a.emp && j.employmentType !== a.emp) return false;
+    if (a.lvl === 'newgrad' && !isNewGradJob(j)) return false;
+    if (a.lvl && a.lvl !== 'newgrad' && j.level !== a.lvl) return false;
     if (a.stage && !stageFilter(a.stage)(j)) return false;
     return true;
   });
@@ -117,6 +119,7 @@ function appToolbar() {
     <select data-chg="appF" data-f="status" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option>${STATUSES.map(s => `<option value="${s.id}" ${a.status === s.id ? 'selected' : ''}>${esc(s.th)}</option>`).join('')}</select>
     <select data-chg="appF" data-f="orgType" aria-label="กรองประเภทองค์กร"><option value="">ทุกประเภทองค์กร</option>${ORG_TYPES.map(o => `<option ${a.orgType === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
     <select data-chg="appF" data-f="cat" aria-label="กรองกลุ่มอาชีพ"><option value="">ทุกกลุ่มอาชีพ</option>${CAREER_CATS.map(c => `<option value="${c.id}" ${a.cat === c.id ? 'selected' : ''}>${esc(c.th)}</option>`).join('')}</select>
+    <select data-chg="appF" data-f="lvl" aria-label="กรองระดับตำแหน่ง" data-testid="filter-level"><option value="">ทุกระดับตำแหน่ง</option><option value="newgrad" ${a.lvl === 'newgrad' ? 'selected' : ''}>★ เฉพาะที่รับ New Graduate</option>${LEVELS.map(o => `<option ${a.lvl === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
     <select data-chg="appF" data-f="emp" aria-label="กรองประเภทการจ้าง"><option value="">ทุกประเภทการจ้าง</option>${EMP_TYPES.map(o => `<option ${a.emp === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
     <select data-chg="appF" data-f="sort" aria-label="เรียงลำดับ">${[['deadline','เรียง: วันหมดเขตใกล้สุด'],['updated','เรียง: แก้ไขล่าสุด'],['company','เรียง: ชื่อบริษัท'],['fit','เรียง: คะแนนเหมาะสม'],['status','เรียง: สถานะ'],['code','เรียง: Job ID']].map(([v, l]) => `<option value="${v}" ${a.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <div class="chips" role="group" aria-label="มุมมอง">${[['table','Table'],['kanban','Kanban']].map(([m, l]) => `<button class="chip" data-act="appMode" data-mode="${m}" aria-pressed="${a.mode === m}">${l}</button>`).join('')}</div>

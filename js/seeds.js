@@ -2,7 +2,7 @@
    Careers / keywords / channels / companies are reference material, NOT job postings.
    No URL here has been verified by this build environment (network blocked);
    each record carries urlChecked:'' so the user can record when they checked it. */
-const SEED_VERSION = 1;
+const SEED_VERSION = 2;
 
 const CAREER_CATS = [
   { id: 'eng', th: 'วิศวกรรมและอุตสาหกรรม', en: 'Engineering & Industrial' },
@@ -144,7 +144,8 @@ const SEED_KEYWORDS = [
   ['Energy & Sustainability','energy',['Energy Engineer Fresh Graduate','Sustainability Analyst Entry Level','ESG Analyst Thailand','Carbon Analyst Junior','Renewable Energy Graduate Thailand','Energy Management Engineer','วิศวกรพลังงาน จบใหม่','เจ้าหน้าที่ ESG จบใหม่']],
   ['Service Operations','service',['Hospital Operations Analyst','Airport Operations Planner','Fulfillment Operations Graduate','E-commerce Operations Analyst','Retail Operations Analyst Thailand']],
   ['Location: South Thailand','other',['วิศวกร สงขลา','วิศวกร หาดใหญ่','วิศวกร สุราษฎร์ธานี','Engineer Songkhla','งาน IE ภาคใต้','วิศวกรอุตสาหการ ภูเก็ต']],
-  ['Location: EEC','other',['Engineer Chonburi Fresh Graduate','Engineer Rayong New Graduate','วิศวกร ฉะเชิงเทรา จบใหม่','Amata City Engineer','WHA Industrial Estate Jobs','ปลวกแดง วิศวกร']]
+  ['Location: EEC','other',['Engineer Chonburi Fresh Graduate','Engineer Rayong New Graduate','วิศวกร ฉะเชิงเทรา จบใหม่','Amata City Engineer','WHA Industrial Estate Jobs','ปลวกแดง วิศวกร']],
+  ['New Graduate / จบใหม่','other',['New Graduate Thailand','Fresh Graduate Engineer Thailand','Entry Level Engineer Thailand','Graduate Program 2027 Thailand','Young Talent Program Thailand','Trainee Engineer Thailand','Junior Engineer No Experience','Industrial Engineer New Graduate','Fresh Graduate Data Analyst','New Graduate Bangkok','รับสมัครวิศวกรจบใหม่','รับนักศึกษาจบใหม่ ปริญญาตรี','งานวิศวกร ไม่มีประสบการณ์','วิศวกรอุตสาหการ จบใหม่','งานสำหรับเด็กจบใหม่ 2570']]
 ];
 
 /* Channels: [name, url, group, jobTypes, companyTypes, keywords, how, note]

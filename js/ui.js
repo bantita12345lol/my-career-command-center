@@ -221,7 +221,7 @@ function fieldInput(f, val, prefix = 'k') {
   const attr = `id="${id}" data-${prefix}="${k}"`;
   let input;
   if (type === 'textarea') input = `<textarea ${attr}>${esc(v)}</textarea>`;
-  else if (type === 'select') input = `<select ${attr}><option value="">— เลือก —</option>${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  else if (type === 'select') input = `<select ${attr}><option value="">— เลือก —</option>${(v && !opts.includes(v) ? [...opts, v] : opts).map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   else if (type === 'status') input = `<select ${attr}>${STATUSES.map((s, i) => `<option value="${s.id}" ${s.id === (v || 'wishlist') ? 'selected' : ''}>${i + 1}. ${esc(s.th)} (${esc(s.en)})</option>`).join('')}</select>`;
   else if (type === 'catselect') input = `<select ${attr}><option value="">— ไม่ระบุ —</option>${CAREER_CATS.map(c => `<option value="${c.id}" ${c.id === v ? 'selected' : ''}>${esc(c.th)} · ${esc(c.en)}</option>`).join('')}</select>`;
   else if (type === 'company') input = `<input type="text" ${attr} value="${esc(v)}" list="companyList" autocomplete="off">`;
@@ -230,7 +230,7 @@ function fieldInput(f, val, prefix = 'k') {
 }
 function openJobForm(id, prefill) {
   const existing = id ? state.jobs.find(j => j.id === id) : null;
-  const j = existing ? clone(existing) : { status: 'wishlist', dateRecorded: todayISO(), dateFound: todayISO(), docs: {}, fit: {}, followUps: [], statusHistory: [], country: 'ประเทศไทย', ...(prefill || {}) };
+  const j = existing ? clone(existing) : { status: 'wishlist', dateRecorded: todayISO(), dateFound: todayISO(), docs: {}, fit: {}, followUps: [], statusHistory: [], country: 'ประเทศไทย', level: 'New Graduate / Fresh Graduate', ...(prefill || {}) };
   let dirty = false;
   const secHTML = sec => {
     if (sec === 'docs') return `<div class="checks">${DOCS.map(([k, l]) => `<label><input type="checkbox" data-doc="${k}" ${j.docs[k] ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div><div class="fgrid">${JOB_FIELDS.filter(f => f[3] === 'docs').map(f => fieldInput(f, j[f[0]])).join('')}</div><p class="small muted">เลือกเอกสารที่ <b>เตรียมเสร็จแล้ว</b> สำหรับตำแหน่งนี้</p>`;
@@ -342,7 +342,7 @@ function recInput([k, label, type, opts], v) {
   v = v ?? ''; const id = 'r_' + k; const a = `id="${id}" data-r="${k}"`;
   let i;
   if (type === 'textarea') i = `<textarea ${a}>${esc(v)}</textarea>`;
-  else if (type === 'select') i = `<select ${a}><option value="">—</option>${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  else if (type === 'select') i = `<select ${a}><option value="">—</option>${(v && !opts.includes(v) ? [...opts, v] : opts).map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   else if (type === 'catselect') i = `<select ${a}>${CAREER_CATS.map(c => `<option value="${c.id}" ${c.id === v ? 'selected' : ''}>${esc(c.th)}</option>`).join('')}</select>`;
   else if (type === 'govselect') i = `<select ${a}><option value="">ไม่ใช่ตำแหน่งภาครัฐ</option>${Object.entries(GOV_ELIG).map(([c, l]) => `<option value="${c}" ${c === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
   else if (type === 'prioselect') i = `<select ${a}>${PRIORITIES.map(([c, l]) => `<option value="${c}" ${c === (v || 'medium') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;

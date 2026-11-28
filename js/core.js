@@ -1,7 +1,7 @@
 /* ===== CORE: constants, utils, storage, state ===== */
 const APP_NAME = 'MY CAREER COMMAND CENTER';
 const APP_ID = 'mccc';
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.2.0';
 const SCHEMA_VERSION = 1;
 const BACKUP_VERSION = '1.0';
 
@@ -37,7 +37,10 @@ const KANBAN_COLS = [
 ];
 const ORG_TYPES = ['บริษัทไทย','บริษัทญี่ปุ่น','บริษัทจีน','บริษัทเกาหลี','บริษัทยุโรป','บริษัทอเมริกา','บริษัทอื่น ๆ','รัฐวิสาหกิจ','ราชการ'];
 const COMPANY_TYPES = ['บริษัทไทย','บริษัทญี่ปุ่น','บริษัทจีน','บริษัทเกาหลี','บริษัทอเมริกา','บริษัทยุโรป','บริษัทเทคโนโลยี','บริษัทพลังงาน','บริษัทที่ปรึกษา','ธนาคารและสถาบันการเงิน','รัฐวิสาหกิจ','ราชการ','บริษัทอื่น ๆ'];
-const EMP_TYPES = ['Full-time','Internship','Contract','Graduate Program','Management Trainee'];
+const EMP_TYPES = ['Full-time','New Graduate / Fresh Graduate','Internship','Contract','Graduate Program','Management Trainee'];
+const LEVELS = ['New Graduate / Fresh Graduate','Entry Level / Junior (0–2 ปี)','Graduate Program / Management Trainee','Internship / ฝึกงาน','Experienced (มีประสบการณ์)','Senior / Lead'];
+const NEWGRAD_OK = ['รับ New Graduate / จบใหม่','รับจบใหม่ แต่มีประสบการณ์จะพิจารณาพิเศษ','ต้องมีประสบการณ์','ประกาศไม่ระบุ'];
+const isNewGradJob = j => /new grad|fresh grad|จบใหม่/i.test([j.level, j.employmentType, j.newGrad].join(' ')) && !/^ต้องมีประสบการณ์$/.test(j.newGrad || '');
 const WORK_MODES = ['On-site','Hybrid','Remote'];
 const FIT_ME = ['ยังไม่ประเมิน','เหมาะ','อาจจะเหมาะ','ไม่เหมาะ'];
 const CHANCE = ['ยังไม่มีข้อมูล','ต่ำ','ปานกลาง','สูง'];
@@ -56,7 +59,8 @@ const JOB_FIELDS = [
   ['orgType','ประเภทองค์กร','select','gen',ORG_TYPES],
   ['employmentType','ประเภทการจ้างงาน','select','gen',EMP_TYPES],
   ['careerCategory','กลุ่มอาชีพ (ใช้ใน Analytics)','catselect','gen'],
-  ['level','ระดับตำแหน่ง','text','gen'],
+  ['level','ระดับตำแหน่ง','select','gen',LEVELS],
+  ['newGrad','รับเด็กจบใหม่หรือไม่ (ตามประกาศ)','select','gen',NEWGRAD_OK],
   ['location','สถานที่ทำงาน (จังหวัด)','text','gen'],
   ['country','ประเทศ','text','gen'],
   ['workMode','รูปแบบการทำงาน','select','gen',WORK_MODES],
@@ -193,7 +197,7 @@ function catLabel(id) { const c = CAREER_CATS.find(c => c.id === id); return c ?
 function defaultProfile() {
   return {
     name: '', degree: 'Bachelor of Engineering', major: 'Industrial Engineering', university: 'Kasetsart University',
-    status: 'นักศึกษาปีสุดท้าย / รอจบการศึกษา', graduation: '2027', gpa: '3.15',
+    status: 'บัณฑิตจบใหม่ (New Graduate)', graduation: '2027', gpa: '3.15',
     experience: 'Industrial Engineering Cooperative Education', english: 'ระดับพื้นฐาน กำลังพัฒนา', toeicTarget: '850+', toeicScore: '',
     chinese: 'อยู่ระหว่างการวางแผนเรียน', japanese: 'สนใจศึกษาเพิ่มเติม', email: '', phone: '', linkedin: '', preferredLocations: 'ภาคใต้, EEC, กรุงเทพฯ และพื้นที่ที่มีโอกาสเติบโต', expectedSalary: '',
     skills: ['Microsoft Excel','Power BI','Minitab','Arena Simulation','Process Improvement','Work Study','Time Study','Line Balancing','OEE','Lean Manufacturing','Quality Improvement','Data Analysis','Production Planning'],
@@ -249,6 +253,14 @@ function migrate(data) {
   out.jobs.forEach(j => { const m = /JOB-(\d+)/.exec(j.jobCode || ''); if (m) seq = Math.max(seq, +m[1]); });
   out.jobs.forEach(j => { if (!j.jobCode) { seq++; j.jobCode = 'JOB-' + String(seq).padStart(4, '0'); } });
   out.meta.jobSeq = seq;
+  // seed v2: add the "New Graduate / จบใหม่" keyword group to existing data (other user data untouched)
+  const sv = Number((d.meta && d.meta.seedVersion) || 1);
+  if (d.meta && sv < 2) {
+    const have = new Set(out.keywords.map(k => k.id)); const t = nowISO();
+    seedCollections().keywords.filter(k => k.group === 'New Graduate / จบใหม่' && !have.has(k.id)).forEach(k => out.keywords.push({ ...k, createdAt: t, updatedAt: t }));
+    if (out.profile.status === 'นักศึกษาปีสุดท้าย / รอจบการศึกษา') { out.profile.status = 'บัณฑิตจบใหม่ (New Graduate)'; out.profile.updatedAt = t; }
+  }
+  out.meta.seedVersion = Math.max(sv, SEED_VERSION);
   return out;
 }
 
