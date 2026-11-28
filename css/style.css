@@ -1,13 +1,13 @@
 /* Layout: fixed ink sidebar + scrolling work area; dense, scan-first panels like an IE control board */
 :root {
-  --bg: #f5f3ee; --surface: #fffdf9; --surface-2: #f0ede6; --line: #e3ded4; --line-strong: #cfc8bb;
-  --fg: #2d3138; --muted: #5c626c; --faint: #858a93;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f6f8; --line: #e3e6eb; --line-strong: #cdd2da;
+  --fg: #262a31; --muted: #5a606a; --faint: #80868f;
   --accent: #2f6a86; --accent-fg: #ffffff; --accent-weak: #e3eef2;
-  --side-bg: #ebe8e0; --side-fg: #3a3f47; --side-active: #d8e6ea; --side-muted: #646970; --side-active-fg: #1f4d63; --side-line: rgba(45,49,56,.10); --side-hover: rgba(45,49,56,.06); --brand-fg: #23272d;
+  --side-bg: #f6f7f9; --side-fg: #3a3f47; --side-active: #d8e6ea; --side-muted: #646970; --side-active-fg: #1f4d63; --side-line: rgba(45,49,56,.10); --side-hover: rgba(45,49,56,.06); --brand-fg: #23272d;
   --red: #b23b3b; --red-weak: #f8e7e4; --orange: #9c5418; --orange-weak: #f9ecde;
   --yellow: #86690f; --yellow-weak: #f6efd6; --green: #2e7a4f; --green-weak: #e3f0e6;
-  --grey: #62666e; --grey-weak: #ecebe6; --violet: #6b4fa0; --violet-weak: #eee9f5; --teal: #26717a; --teal-weak: #e0eff0;
-  --shadow: 0 1px 2px rgba(60,50,30,.05), 0 4px 14px rgba(60,50,30,.05);
+  --grey: #62666e; --grey-weak: #eef0f3; --violet: #6b4fa0; --violet-weak: #eee9f5; --teal: #26717a; --teal-weak: #e0eff0;
+  --shadow: 0 1px 2px rgba(20,30,50,.05), 0 4px 14px rgba(20,30,50,.05);
   --font: "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", "Sukhumvit Set", Tahoma, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --r: 8px;
@@ -190,7 +190,7 @@ td select { width: auto; padding: 3px 6px; font-size: 12px; }
 .compare > div { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: var(--surface-2); font-size: 12.5px; }
 .compare b { display: block; margin-bottom: 4px; font-size: 13px; }
 
-.modal-back { position: fixed; inset: 0; background: rgba(30,28,24,.45); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: max(24px, env(safe-area-inset-top, 0px)) 12px 24px; overflow-y: auto; }
+.modal-back { position: fixed; inset: 0; background: rgba(20,24,32,.45); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: max(24px, env(safe-area-inset-top, 0px)) 12px 24px; overflow-y: auto; }
 .modal { background: var(--surface); border-radius: 10px; width: min(920px, 100%); box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
 .modal.narrow { width: min(520px, 100%); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }

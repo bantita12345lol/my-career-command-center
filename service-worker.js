@@ -1,7 +1,7 @@
 /* MY CAREER COMMAND CENTER service worker.
    Caches only the app's own code files (the "app shell"). It never caches or reads user data:
    jobs, profile and backups live in IndexedDB in the browser, which a new version does not touch. */
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CACHE = 'mccc-shell-' + VERSION;
 const SHELL = [
   './', './index.html', './offline.html', './manifest.json', './css/style.css',
